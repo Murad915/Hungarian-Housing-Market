@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34622.214
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "HousingBI_ETL", "HousingBI_ETL.dtproj", "{CB4C9F9E-7DFD-4EA3-8685-431E61AF00D7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CB4C9F9E-7DFD-4EA3-8685-431E61AF00D7}.Development|Default.ActiveCfg = Development
+		{CB4C9F9E-7DFD-4EA3-8685-431E61AF00D7}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {40E39984-49B4-42C8-84F3-ADED3C3765CF}
+	EndGlobalSection
+EndGlobal

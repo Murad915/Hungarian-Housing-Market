@@ -1,0 +1,1488 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2026 7:36:40 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-535R7LBH"
+  DTS:CreatorName="LAPTOP-535R7LBH\Murad"
+  DTS:DTSID="{4F601849-F70E-4A1A-B9A1-E10645F2C466}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2057"
+  DTS:ObjectName="05_Load_Dimensions"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{C02DE6AE-CB08-4E93-8AE4-635D16FEE9F9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clear dwh"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{7A008F02-6703-4F0B-85EA-1C3E9A8ADE61}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clear dwh"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{18DC532B-24A9-459C-B261-3A7F6CCF4123}"
+          SQLTask:SqlStatementSource="EXEC dwh.usp_Clear_Dwh;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DimDate"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{832B9D85-508A-4399-BC46-2D58E2CD7E2C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DimDate"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{18DC532B-24A9-459C-B261-3A7F6CCF4123}"
+          SQLTask:SqlStatementSource="EXEC dwh.usp_Load_DimDate;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DimLoanPurpose"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{B7DD9F2D-63D9-467C-B563-0C538645A3B9}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DimLoanPurpose"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load DimLoanPurpose\DimLoanPurpose"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DimLoanPurpose"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dwh].[DimLoanPurpose]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimLoanPurpose\DimLoanPurpose.Connections[OleDbConnection]"
+                  connectionManagerID="{18DC532B-24A9-459C-B261-3A7F6CCF4123}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.HousingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].Columns[Breakdown]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Breakdown"
+                      externalMetadataColumnId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].ExternalColumns[Breakdown]"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].Columns[Breakdown]" />
+                    <inputColumn
+                      refId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].Columns[Category]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Category"
+                      externalMetadataColumnId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].Columns[Category]" />
+                    <inputColumn
+                      refId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].Columns[Fixation]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Fixation"
+                      externalMetadataColumnId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].ExternalColumns[Fixation]"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].Columns[Fixation]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].ExternalColumns[LoanPurposeKey]"
+                      dataType="i4"
+                      name="LoanPurposeKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].ExternalColumns[Breakdown]"
+                      dataType="wstr"
+                      length="50"
+                      name="Breakdown" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      dataType="wstr"
+                      length="100"
+                      name="Category" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input].ExternalColumns[Fixation]"
+                      dataType="wstr"
+                      length="100"
+                      name="Fixation" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimLoanPurpose\DimLoanPurpose.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\DimLoanPurpose.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimLoanPurpose\DimLoanPurpose.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\DimLoanPurpose.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimLoanPurpose\DimLoanPurpose.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimLoanPurpose\Stage loan series"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Stage loan series"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT
+    CAST(Breakdown AS NVARCHAR(50))  AS Breakdown,
+    CAST(Category  AS NVARCHAR(100)) AS Category,
+    CAST(Fixation  AS NVARCHAR(100)) AS Fixation
+FROM stage.mnb_loans_monthly;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimLoanPurpose\Stage loan series.Connections[OleDbConnection]"
+                  connectionManagerID="{18DC532B-24A9-459C-B261-3A7F6CCF4123}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.HousingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].Columns[Breakdown]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].ExternalColumns[Breakdown]"
+                      length="50"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].Columns[Breakdown]"
+                      name="Breakdown"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].Columns[Category]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].ExternalColumns[Category]"
+                      length="100"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].Columns[Category]"
+                      name="Category"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].Columns[Fixation]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].ExternalColumns[Fixation]"
+                      length="100"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].Columns[Fixation]"
+                      name="Fixation"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].ExternalColumns[Breakdown]"
+                      dataType="wstr"
+                      length="50"
+                      name="Breakdown" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].ExternalColumns[Category]"
+                      dataType="wstr"
+                      length="100"
+                      name="Category" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output].ExternalColumns[Fixation]"
+                      dataType="wstr"
+                      length="100"
+                      name="Fixation" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[Breakdown]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[Breakdown]"
+                      name="Breakdown" />
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[Category]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[Category]"
+                      name="Category" />
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[Fixation]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[Fixation]"
+                      name="Fixation" />
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load DimLoanPurpose.Paths[OLE DB Source Output]"
+              endId="Package\Load DimLoanPurpose\DimLoanPurpose.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load DimLoanPurpose\Stage loan series.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DimLocation"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{0FE1823C-626C-404B-AA5C-2630B6CA94D1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DimLocation"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load DimLocation\DimLocation"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DimLocation"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dwh].[DimLocation]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimLocation\DimLocation.Connections[OleDbConnection]"
+                  connectionManagerID="{18DC532B-24A9-459C-B261-3A7F6CCF4123}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.HousingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].Columns[LocationName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LocationName"
+                      externalMetadataColumnId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].ExternalColumns[LocationName]"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[LocationName]" />
+                    <inputColumn
+                      refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].Columns[LocationLevel]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="LocationLevel"
+                      externalMetadataColumnId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].ExternalColumns[LocationLevel]"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[LocationLevel]" />
+                    <inputColumn
+                      refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].Columns[RegionName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="RegionName"
+                      externalMetadataColumnId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].ExternalColumns[RegionName]"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[RegionName]" />
+                    <inputColumn
+                      refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].Columns[LargeRegionName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LargeRegionName"
+                      externalMetadataColumnId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].ExternalColumns[LargeRegionName]"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[LargeRegionName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].ExternalColumns[LocationKey]"
+                      dataType="i4"
+                      name="LocationKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].ExternalColumns[LocationName]"
+                      dataType="wstr"
+                      length="100"
+                      name="LocationName" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].ExternalColumns[LocationLevel]"
+                      dataType="wstr"
+                      length="50"
+                      name="LocationLevel" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].ExternalColumns[RegionName]"
+                      dataType="wstr"
+                      length="100"
+                      name="RegionName" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input].ExternalColumns[LargeRegionName]"
+                      dataType="wstr"
+                      length="100"
+                      name="LargeRegionName" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimLocation\DimLocation.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimLocation\DimLocation.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimLocation\DimLocation.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimLocation\DimLocation.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimLocation\DimLocation.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimLocation\Stage locations"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Stage locations"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT
+    CAST(LocationName    AS NVARCHAR(100)) AS LocationName,
+    CAST(LocationLevel   AS NVARCHAR(50))  AS LocationLevel,
+    CAST(RegionName      AS NVARCHAR(100)) AS RegionName,
+    CAST(LargeRegionName AS NVARCHAR(100)) AS LargeRegionName
+FROM stage.map_location;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimLocation\Stage locations.Connections[OleDbConnection]"
+                  connectionManagerID="{18DC532B-24A9-459C-B261-3A7F6CCF4123}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.HousingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[LocationName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].ExternalColumns[LocationName]"
+                      length="100"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[LocationName]"
+                      name="LocationName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[LocationLevel]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].ExternalColumns[LocationLevel]"
+                      length="50"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[LocationLevel]"
+                      name="LocationLevel"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[RegionName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].ExternalColumns[RegionName]"
+                      length="100"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[RegionName]"
+                      name="RegionName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[LargeRegionName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].ExternalColumns[LargeRegionName]"
+                      length="100"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].Columns[LargeRegionName]"
+                      name="LargeRegionName"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].ExternalColumns[LocationName]"
+                      dataType="wstr"
+                      length="100"
+                      name="LocationName" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].ExternalColumns[LocationLevel]"
+                      dataType="wstr"
+                      length="50"
+                      name="LocationLevel" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].ExternalColumns[RegionName]"
+                      dataType="wstr"
+                      length="100"
+                      name="RegionName" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output].ExternalColumns[LargeRegionName]"
+                      dataType="wstr"
+                      length="100"
+                      name="LargeRegionName" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[LocationName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[LocationName]"
+                      name="LocationName" />
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[LocationLevel]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[LocationLevel]"
+                      name="LocationLevel" />
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[RegionName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[RegionName]"
+                      name="RegionName" />
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[LargeRegionName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[LargeRegionName]"
+                      name="LargeRegionName" />
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load DimLocation.Paths[OLE DB Source Output]"
+              endId="Package\Load DimLocation\DimLocation.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load DimLocation\Stage locations.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DimPropertyType"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{BA903A9D-3670-4560-8DA9-C80E82B5BC8B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DimPropertyType"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load DimPropertyType\DimPropertyType"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DimPropertyType"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dwh].[DimPropertyType]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimPropertyType\DimPropertyType.Connections[OleDbConnection]"
+                  connectionManagerID="{18DC532B-24A9-459C-B261-3A7F6CCF4123}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.HousingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].Columns[CategoryType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CategoryType"
+                      externalMetadataColumnId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].ExternalColumns[CategoryType]"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[CategoryType]" />
+                    <inputColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].Columns[Category]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Category"
+                      externalMetadataColumnId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[Category]" />
+                    <inputColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].Columns[DwellingType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="DwellingType"
+                      externalMetadataColumnId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].ExternalColumns[DwellingType]"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[DwellingType]" />
+                    <inputColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].Columns[IsTotal]"
+                      cachedDataType="bool"
+                      cachedName="IsTotal"
+                      externalMetadataColumnId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].ExternalColumns[IsTotal]"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[IsTotal]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].ExternalColumns[PropertyTypeKey]"
+                      dataType="i4"
+                      name="PropertyTypeKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].ExternalColumns[CategoryType]"
+                      dataType="wstr"
+                      length="50"
+                      name="CategoryType" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      dataType="wstr"
+                      length="100"
+                      name="Category" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].ExternalColumns[DwellingType]"
+                      dataType="wstr"
+                      length="50"
+                      name="DwellingType" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input].ExternalColumns[IsTotal]"
+                      dataType="bool"
+                      name="IsTotal" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimPropertyType\DimPropertyType.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimPropertyType\DimPropertyType.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\DimPropertyType.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimPropertyType\DimPropertyType.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimPropertyType\Stage property types"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Stage property types"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT
+    CAST(CategoryType AS NVARCHAR(50))  AS CategoryType,
+    CAST(Category     AS NVARCHAR(100)) AS Category,
+    CAST(DwellingType AS NVARCHAR(50))  AS DwellingType,
+    CAST(IsTotal      AS BIT)           AS IsTotal
+FROM stage.ksh_market;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimPropertyType\Stage property types.Connections[OleDbConnection]"
+                  connectionManagerID="{18DC532B-24A9-459C-B261-3A7F6CCF4123}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.HousingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[CategoryType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].ExternalColumns[CategoryType]"
+                      length="50"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[CategoryType]"
+                      name="CategoryType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[Category]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].ExternalColumns[Category]"
+                      length="100"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[Category]"
+                      name="Category"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[DwellingType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].ExternalColumns[DwellingType]"
+                      length="50"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[DwellingType]"
+                      name="DwellingType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[IsTotal]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].ExternalColumns[IsTotal]"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].Columns[IsTotal]"
+                      name="IsTotal"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].ExternalColumns[CategoryType]"
+                      dataType="wstr"
+                      length="50"
+                      name="CategoryType" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].ExternalColumns[Category]"
+                      dataType="wstr"
+                      length="100"
+                      name="Category" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].ExternalColumns[DwellingType]"
+                      dataType="wstr"
+                      length="50"
+                      name="DwellingType" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output].ExternalColumns[IsTotal]"
+                      dataType="bool"
+                      name="IsTotal" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[CategoryType]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[CategoryType]"
+                      name="CategoryType" />
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[Category]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[Category]"
+                      name="Category" />
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[DwellingType]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[DwellingType]"
+                      name="DwellingType" />
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[IsTotal]"
+                      dataType="bool"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[IsTotal]"
+                      name="IsTotal" />
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load DimPropertyType.Paths[OLE DB Source Output]"
+              endId="Package\Load DimPropertyType\DimPropertyType.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load DimPropertyType\Stage property types.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{56D1A0D8-EB1A-4FCC-963D-E7EA6FA2B7C7}"
+      DTS:From="Package\Clear dwh"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load DimDate" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E29A3026-670E-4742-915A-4799320BFDDD}"
+      DTS:From="Package\Load DimDate"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load DimLocation" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{3AFA2078-01FB-4656-A57B-1C89A01154EE}"
+      DTS:From="Package\Load DimLocation"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Load DimPropertyType" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{5BC2DAEA-236E-4E7D-BABE-1647AC772BF7}"
+      DTS:From="Package\Load DimPropertyType"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Load DimLoanPurpose" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="128,42.6666666666667"
+          Id="Package\Clear dwh"
+          TopLeft="115.62499483116,15.0526314136725" />
+        <NodeLayout
+          Size="148,42.6666666666667"
+          Id="Package\Load DimDate"
+          TopLeft="253.124988684431,69.7894729179359" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="243.62499483116,36.3859647470058">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="83.4999938532712,33.4035081709301"
+              Start="0,0"
+              End="83.4999938532712,25.9035081709301">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="79.4999938532712,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="79.4999938532712,0"
+                    Point2="83.4999938532712,0"
+                    Point3="83.4999938532712,4" />
+                  <mssgle:LineSegment
+                    End="83.4999938532712,25.9035081709301" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="165.333333333334,42.6666666666667"
+          Id="Package\Load DimLocation"
+          TopLeft="414.374981475995,122.473682865789" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="401.124988684431,91.1228062512692">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="95.9166594582302,31.3508766145203"
+              Start="0,0"
+              End="95.9166594582302,23.8508766145203">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="91.9166594582302,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="91.9166594582302,0"
+                    Point2="95.9166594582302,0"
+                    Point3="95.9166594582302,4" />
+                  <mssgle:LineSegment
+                    End="95.9166594582302,23.8508766145203" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="189.333333333334,42.6666666666667"
+          Id="Package\Load DimPropertyType"
+          TopLeft="589.999973624946,192.631577249544" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="497.041648142661,165.140349532456">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="187.624992148951,27.4912277170881"
+              Start="0,0"
+              End="187.624992148951,19.9912277170881">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.74561385854403" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.74561385854403"
+                    Point2="0,13.745613858544"
+                    Point3="4,13.745613858544" />
+                  <mssgle:LineSegment
+                    End="183.624992148951,13.745613858544" />
+                  <mssgle:CubicBezierSegment
+                    Point1="183.624992148951,13.745613858544"
+                    Point2="187.624992148951,13.745613858544"
+                    Point3="187.624992148951,17.745613858544" />
+                  <mssgle:LineSegment
+                    End="187.624992148951,19.9912277170881" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="189.333333333334,42.6666666666667"
+          Id="Package\Load DimLoanPurpose"
+          TopLeft="794.642821619554,245.538844745992" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="779.333306958279,213.964910582878">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="109.976181327942,31.5739341631145"
+              Start="0,0"
+              End="109.976181327942,24.0739341631145">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="105.976181327942,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="105.976181327942,0"
+                    Point2="109.976181327942,0"
+                    Point3="109.976181327942,4" />
+                  <mssgle:LineSegment
+                    End="109.976181327942,24.0739341631145" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load DimLocation">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Load DimLocation\Stage locations"
+          TopLeft="117.499994747341,17.7894734888856" />
+        <NodeLayout
+          Size="139.333333333334,42.6666666666667"
+          Id="Package\Load DimLocation\DimLocation"
+          TopLeft="421.093731175643,64.9999992863128" />
+        <EdgeLayout
+          Id="Package\Load DimLocation.Paths[OLE DB Source Output]"
+          TopLeft="269.499994747341,39.1228068222189">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="151.593736428302,47.2105257974272"
+              Start="0,0"
+              End="144.093736428302,47.2105257974272">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="71.7968682141511,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="71.7968682141511,0"
+                    Point2="75.7968682141511,0"
+                    Point3="75.7968682141511,4" />
+                  <mssgle:LineSegment
+                    End="75.7968682141511,43.2105257974272" />
+                  <mssgle:CubicBezierSegment
+                    Point1="75.7968682141511,43.2105257974272"
+                    Point2="75.7968682141511,47.2105257974272"
+                    Point3="79.7968682141511,47.2105257974272" />
+                  <mssgle:LineSegment
+                    End="144.093736428302,47.2105257974272" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimLocation\Stage locations">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimLocation\DimLocation">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load DimPropertyType">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="177.333333333334,42.6666666666667"
+          Id="Package\Load DimPropertyType\Stage property types"
+          TopLeft="194.999994188547,30.999999076128" />
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Load DimPropertyType\DimPropertyType"
+          TopLeft="440.999986857176,76.9999977052213" />
+        <EdgeLayout
+          Id="Package\Load DimPropertyType.Paths[OLE DB Source Output]"
+          TopLeft="372.333327521881,52.3333324094614">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="68.6666593352955,45.9999986290932"
+              Start="0,0"
+              End="61.1666593352955,45.9999986290932">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="30.3333296676477,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="30.3333296676477,0"
+                    Point2="34.3333296676477,0"
+                    Point3="34.3333296676477,4" />
+                  <mssgle:LineSegment
+                    End="34.3333296676477,41.9999986290932" />
+                  <mssgle:CubicBezierSegment
+                    Point1="34.3333296676477,41.9999986290932"
+                    Point2="34.3333296676477,45.9999986290932"
+                    Point3="38.3333296676477,45.9999986290932" />
+                  <mssgle:LineSegment
+                    End="61.1666593352955,45.9999986290932" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimPropertyType\Stage property types">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimPropertyType\DimPropertyType">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load DimLoanPurpose">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="161.333333333334,42.6666666666667"
+          Id="Package\Load DimLoanPurpose\Stage loan series"
+          TopLeft="189.999994337559,21.9999993443489" />
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Load DimLoanPurpose\DimLoanPurpose"
+          TopLeft="491.999985337258,85.9999974370003" />
+        <EdgeLayout
+          Id="Package\Load DimLoanPurpose.Paths[OLE DB Source Output]"
+          TopLeft="351.333327670892,43.3333326776823">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="140.666657666366,63.9999980926514"
+              Start="0,0"
+              End="133.166657666366,63.9999980926514">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="66.3333288331829,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="66.3333288331829,0"
+                    Point2="70.3333288331829,0"
+                    Point3="70.3333288331829,4" />
+                  <mssgle:LineSegment
+                    End="70.3333288331829,59.9999980926514" />
+                  <mssgle:CubicBezierSegment
+                    Point1="70.3333288331829,59.9999980926514"
+                    Point2="70.3333288331829,63.9999980926514"
+                    Point3="74.3333288331829,63.9999980926514" />
+                  <mssgle:LineSegment
+                    End="133.166657666366,63.9999980926514" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimLoanPurpose\Stage loan series">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimLoanPurpose\DimLoanPurpose">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,312 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2026 7:16:33 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-535R7LBH"
+  DTS:CreatorName="LAPTOP-535R7LBH\Murad"
+  DTS:DTSID="{E36AE26D-5AE6-4147-B9C8-55717FB6EE96}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2057"
+  DTS:ObjectName="04_Transform_Stage"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{FCE2BD18-50EE-4AD7-9B85-D9E834775ECF}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Stage income"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2435F50B-3508-461D-AE80-968883C12AD6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Stage income"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{18DC532B-24A9-459C-B261-3A7F6CCF4123}"
+          SQLTask:SqlStatementSource="EXEC stage.usp_Stage_Income;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Stage loans"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{7D89A2D9-CA75-42A3-8939-21CB7ECE7CFE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Stage loans"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{18DC532B-24A9-459C-B261-3A7F6CCF4123}"
+          SQLTask:SqlStatementSource="EXEC stage.usp_Stage_Loans;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Stage market"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{E355C4EF-EA9B-4C74-90C1-80E4D491E060}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Stage market"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{18DC532B-24A9-459C-B261-3A7F6CCF4123}"
+          SQLTask:SqlStatementSource="EXEC stage.usp_Stage_Market;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Stage price index"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{0F339E81-ED3D-4BFF-8494-2B9BA18950FD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Stage price index"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{18DC532B-24A9-459C-B261-3A7F6CCF4123}"
+          SQLTask:SqlStatementSource="EXEC stage.usp_Stage_PriceIndex;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Stage supply"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{662734E4-7BAB-4C15-BBD6-C48CBC555742}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Stage supply"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{18DC532B-24A9-459C-B261-3A7F6CCF4123}"
+          SQLTask:SqlStatementSource="EXEC stage.usp_Stage_Supply;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{9420296D-4AF7-4CDA-A4A6-6E829E20D584}"
+      DTS:From="Package\Stage market"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Stage supply" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{53893DBF-10F3-4434-ADFA-273BBD1CE61E}"
+      DTS:From="Package\Stage supply"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Stage income" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{613A846E-562D-4B60-A90A-CDB85223560C}"
+      DTS:From="Package\Stage income"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Stage price index" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{F3C4C1E4-844A-4B07-B440-415AA341E31D}"
+      DTS:From="Package\Stage price index"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Stage loans" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="142.666666666667,42.6666666666667"
+          Id="Package\Stage market"
+          TopLeft="99.9999955296518,27.3684207521317" />
+        <NodeLayout
+          Size="141.333333333334,42.6666666666667"
+          Id="Package\Stage supply"
+          TopLeft="302.499986477197,64.9999992863129" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="242.666662196318,48.7017540854651">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="59.8333242808783,37.6315785341811"
+              Start="0,0"
+              End="52.3333242808783,37.6315785341811">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="25.9166621404391,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="25.9166621404391,0"
+                    Point2="29.9166621404391,0"
+                    Point3="29.9166621404391,4" />
+                  <mssgle:LineSegment
+                    End="29.9166621404391,33.6315785341811" />
+                  <mssgle:CubicBezierSegment
+                    Point1="29.9166621404391,33.6315785341811"
+                    Point2="29.9166621404391,37.6315785341811"
+                    Point3="33.9166621404391,37.6315785341811" />
+                  <mssgle:LineSegment
+                    End="52.3333242808783,37.6315785341811" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Stage income"
+          TopLeft="477.499978654087,132.052630129036" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="373.166653143863,107.66666595298">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="176.99999217689,24.385964176056"
+              Start="0,0"
+              End="176.99999217689,16.885964176056">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.19298208802802" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.19298208802802"
+                    Point2="0,12.192982088028"
+                    Point3="4,12.192982088028" />
+                  <mssgle:LineSegment
+                    End="172.99999217689,12.192982088028" />
+                  <mssgle:CubicBezierSegment
+                    Point1="172.99999217689,12.192982088028"
+                    Point2="176.99999217689,12.192982088028"
+                    Point3="176.99999217689,16.192982088028" />
+                  <mssgle:LineSegment
+                    End="176.99999217689,16.885964176056" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="161.333333333334,42.6666666666667"
+          Id="Package\Stage price index"
+          TopLeft="609.999972730876,211.421050310218" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="550.166645320754,174.719296795702">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="140.499994076789,36.7017535145154"
+              Start="0,0"
+              End="140.499994076789,29.2017535145154">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.3508767572577" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.3508767572577"
+                    Point2="0,18.3508767572577"
+                    Point3="4,18.3508767572577" />
+                  <mssgle:LineSegment
+                    End="136.499994076789,18.3508767572577" />
+                  <mssgle:CubicBezierSegment
+                    Point1="136.499994076789,18.3508767572577"
+                    Point2="140.499994076789,18.3508767572577"
+                    Point3="140.499994076789,22.3508767572577" />
+                  <mssgle:LineSegment
+                    End="140.499994076789,29.2017535145154" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="136,42.6666666666667"
+          Id="Package\Stage loans"
+          TopLeft="779.687465145254,277.960523263838" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="690.666639397543,254.087716976884">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="157.020825747711,23.8728062869536"
+              Start="0,0"
+              End="157.020825747711,16.3728062869536">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,7.93640314347678" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,7.93640314347678"
+                    Point2="0,11.9364031434768"
+                    Point3="4,11.9364031434768" />
+                  <mssgle:LineSegment
+                    End="153.020825747711,11.9364031434768" />
+                  <mssgle:CubicBezierSegment
+                    Point1="153.020825747711,11.9364031434768"
+                    Point2="157.020825747711,11.9364031434768"
+                    Point3="157.020825747711,15.9364031434768" />
+                  <mssgle:LineSegment
+                    End="157.020825747711,16.3728062869536" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
